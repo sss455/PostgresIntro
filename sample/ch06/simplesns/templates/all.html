@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<title>かんたんSNS / みんなの投稿</title>
+<?php $this->render('header.html', ['login' => $login]); ?>
+<h1>みんなの投稿</h1>
+<form action="" method="get">
+  <input type="text" name="q" value="<?= h($q) ?>">
+  <input type="submit" value="検索">
+</form>
+<?php $this->render(
+  'posts.html',
+  [
+    'href_base' => '/all.php' . (empty($q) ? '' : '?q=' . rawurlencode($q)),
+    'posts' => $posts,
+    'page_prev' => $page_prev,
+    'page_next' => $page_next,
+  ]
+);

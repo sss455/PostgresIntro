@@ -1,0 +1,21 @@
+<link rel="stylesheet" href="/css/default.css">
+<header>
+  <a href="/">かんたんSNS</a>
+  <nav>
+    <a href="./">ホーム</a>
+    <a href="all.php">みんなの投稿</a>
+<?php if (!$login->user()): ?>
+    <a href="signup.php">アカウントの登録</a>
+    <a href="login.php">ログイン</a>
+<?php else: ?>
+    <span>
+      こんにちは <a href="user.php?user_name=<?php echo rawurlencode($login->user('user_name')); ?>"
+        ><?php echo h($login->user('user_name')); ?></a> さん
+    </span>
+    <form action="logout.php" method="post">
+      <?php require 'csrf_token.html'; ?>
+      <input type="submit" value="ログアウト">
+    </form>
+<?php endif; ?>
+  </nav>
+</header>

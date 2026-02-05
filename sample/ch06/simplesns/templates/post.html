@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<title>かんたんSNS / <?= h($post['post']) ?></title>
+<?php $this->render('header.html', ['login' => $login]); ?>
+<dl>
+  <dt><a href="/user.php?user_name=<?= h($post['user_name']) ?>"><?= h($post['user_name']) ?></a>
+  <dd><?= nl2br(h($post['post']), false) ?>
+  <dd class="created-at"><?= h((new DateTime($post['created_at']))->format('Y-m-d H:i')) ?>
+<?php if ($login->user()): ?>
+<?php     if ($login->user('user_id') === $post['user_id']): ?>
+  <dd>
+    <form action="delete_post.php" method="post"
+        onclick="return confirm('本当に削除しますか？');">
+      <?php require 'csrf_token.html'; ?>
+      <input type="hidden" name="post_id" value="<?= h($post['post_id']) ?>">
+      <input type="submit" value="削除">
+    </form>
+<?php     endif; ?>
+  <dt><a href="/user.php?user_name=<?= h($login->user('user_name')) ?>"><?= h($login->user('user_name')) ?></a>
+  <dd>
+    <form action="insert_comment.php" method="post">
+      <?php $this->render('csrf_token.html'); ?>
+      <input type="hidden" name="post_id" value="<?= h($post['post_id']) ?>">
+      <div class="comment">
+        <textarea name="comment" id="comment" cols="30" rows="2" required><?= h($comment) ?></textarea>
+        <?php $errors->echo('comment'); ?>
+        <?php $errors->echo(); ?>
+        <input type="submit" name="insert" value="コメントする">
+      </div>
+    </form>
+  </dd>
+<?php endif; ?>
+</dl>
+<br>
+<?php if ($comments): ?>
+<dl class="comments">
+<?php   foreach ($comments as $comment): ?>
+  <dt>
+<?php     if (!isset($comment['user_name'])): ?>
+    （退会または削除されました）
+<?php     else: ?>
+    <a href="user.php?user_name=<?= h($comment['user_name']) ?>"><?= h($comment['user_name']) ?></a>
+<?php     endif; ?>
+  <dd><a href="comment.php?comment_id=<?= h($comment['comment_id']) ?>"><?= nl2br(h($comment['comment']), false) ?></a>
+  <dd class="created-at"><?= h((new DateTime($comment['created_at']))->format('Y-m-d H:i')) ?>
+<?php   endforeach; ?>
+</dl>
+<div class="prev-next">
+  <div class="prev">
+<?php   if (isset($page_prev)): ?>
+<?php     if ($page_prev === 1): ?>
+    <a href="?post_id=<?= rawurlencode($post['post_id']) ?>">前へ</a>
+<?php     else: ?>
+    <a href="?post_id=<?= rawurlencode($post['post_id']) ?>&amp;page=<?= rawurlencode($page_prev) ?>">前へ</a>
+<?php     endif; ?>
+<?php   endif; ?>
+  </div>
+  <div class="next">
+<?php   if (isset($page_next)): ?>
+    <a href="?post_id=<?= rawurlencode($post['post_id']) ?>&amp;page=<?= rawurlencode($page_next) ?>">次へ</a>
+<?php   endif; ?>
+  </div>
+</div>
+<?php endif; ?>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<title>かんたんSNS / <?= h($comment['comment']) ?></title>
+<?php $this->render('header.html', ['login' => $login]); ?>
+<dl>
+  <dt class="is-parent">
+    <a href="user.php?user_name=<?= h($comment['post_user_name']) ?>"><?= h($comment['post_user_name']) ?></a>
+  <dd>
+    <a href="post.php?post_id=<?= h($comment['post_id']) ?>"><?= nl2br(h($comment['post']), false) ?></a>
+    <div class="created-at"><?= h((new DateTime($comment['post_created_at']))->format('Y-m-d H:i')) ?></div>
+<?php if (isset($parent_comments)): ?>
+<?php   foreach ($parent_comments as $parent_comment): ?>
+  <dt class="is-parent">
+<?php     if (!isset($parent_comment['user_name'])): ?>
+    （退会または削除されました）
+<?php     else: ?>
+    <a href="user.php?user_name=<?= h($parent_comment['user_name']) ?>"><?= h($parent_comment['user_name']) ?></a>
+<?php     endif; ?>
+  <dd>
+    <?= nl2br(h($parent_comment['comment']), false) ?>
+    <div class="created-at"><?= h((new DateTime($comment['created_at']))->format('Y-m-d H:i')) ?></div>
+<?php     if ($parent_comment['user_id'] === $login->user('user_id')): ?>
+    <form action="delete_comment.php" method="post">
+      <?php $this->render('csrf_token.html'); ?>
+      <input type="hidden" name="post_id" value="<?= h($parent_comment['post_id']) ?>">
+      <input type="hidden" name="comment_id" value="<?= h($parent_comment['comment_id']) ?>">
+      <input type="submit" name="insert" value="削除する" class="del-comment">
+    </form>
+<?php     endif; ?>
+<?php   endforeach; ?>
+<?php endif; ?>
+  <dt id="comment-<?= h($comment['comment_id']) ?>">
+<?php     if (!isset($comment['user_name'])): ?>
+    （退会または削除されました）
+<?php     else: ?>
+    <a href="/user.php?user_name=<?= h($comment['user_name']) ?>"><?= h($comment['user_name']) ?></a></dt>
+<?php     endif; ?>
+  <dd>
+    <?= nl2br(h($comment['comment']), false) ?>
+    <div class="created-at"><?= h((new DateTime($comment['created_at']))->format('Y-m-d H:i')) ?></div>
+<?php     if ($comment['user_id'] === $login->user('user_id')): ?>
+    <form action="delete_comment.php" method="post">
+      <?php $this->render('csrf_token.html'); ?>
+      <input type="hidden" name="post_id" value="<?= h($comment['post_id']) ?>">
+      <input type="hidden" name="comment_id" value="<?= h($comment['comment_id']) ?>">
+      <input type="submit" name="insert" value="削除する" class="del-comment">
+    </form>
+<?php     endif; ?>
+<?php if ($login->user()): ?>
+  <dt><a href="/user.php?user_name=<?= h($login->user('user_name')) ?>"><?= h($login->user('user_name')) ?></a></dt>
+  <dd>
+    <form action="insert_comment.php" method="post">
+      <?php $this->render('csrf_token.html'); ?>
+      <input type="hidden" name="post_id" value="<?= h($comment['post_id']) ?>">
+      <input type="hidden" name="parent_comment_id" value="<?= h($comment['comment_id']) ?>">
+      <div class="comment">
+        <textarea name="comment" id="comment" cols="30" rows="2" required><?= h($comment_str) ?></textarea>
+        <?php $errors->echo('comment'); ?>
+        <?php $errors->echo(); ?>
+        <input type="submit" name="insert" value="コメントする" class="ins-comment">
+      </div>
+    </form>
+  </dd>
+<?php endif; ?>
+</dl>

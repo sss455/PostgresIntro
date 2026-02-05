@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<title>かんたんSNS / アカウントの登録</title>
+<?php $this->render('header.html', ['login' => $login]); ?>
+<h1>アカウントの登録</h1>
+<form action="" method="post">
+  <?php require 'csrf_token.html'; ?>
+  <dl>
+    <dt>ユーザー名
+    <dd>
+      <input type="text" name="user_name" required
+          value="<?= h($user_name) ?>">
+      <?php $errors->echo('user_name'); // エラーがあった場合に表示 ?>
+    <dt>パスワード
+    <dd>
+      <input type="password" name="user_pw" required value="">
+      <?php $errors->echo('user_pw'); // エラーがあった場合に表示 ?>
+    <dt>メールアドレス
+    <dd>
+      <input type="text" name="email" required
+          value="<?= h($email) ?>">
+      <?php $errors->echo('email'); // エラーがあった場合に表示 ?>
+    <dt>自己紹介
+    <dd>
+      <textarea name="description" cols="30" rows="2"
+          ><?= h($description) ?></textarea>
+      <?php $errors->echo('description'); // エラーがあった場合に表示 ?>
+  </dl>
+  <?php $errors->echo(); // エラーが残っていた場合に表示 ?>
+  <input type="submit" value="アカウントを作成する">
+</form>

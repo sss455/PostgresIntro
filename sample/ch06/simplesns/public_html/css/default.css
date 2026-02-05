@@ -1,0 +1,36 @@
+.error {
+  color: red;
+}
+.posts {
+  width: 100%
+}
+.prev-next {
+  display: flex;
+  justify-content: space-between;
+}
+.follow {
+  color: green;
+}
+.unfollow {
+  color: red;
+}
+.ins-comment {
+  color: green;
+}
+.del-comment {
+  color: red;
+}
+dd {
+  padding-left: 1em;
+  margin-left: 1em;
+}
+.is-parent + * {
+  border-left: 2px solid #77f;
+}
+nav {
+  display: flex;
+}
+nav > * {
+  margin-left: 3px;
+  margin-right: 3px;
+}

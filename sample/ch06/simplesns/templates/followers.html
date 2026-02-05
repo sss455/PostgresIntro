@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<title>かんたんSNS / <?= h($user['user_name']) ?> さんをフォローしているアカウント</title>
+<?php $this->render('header.html', ['login' => $login]); ?>
+<h1><?= h($user['user_name']) ?> さんをフォローしているアカウント</h1>
+<div>
+<?php if (!$login->user()): ?>
+  <a href="login.php">ログイン</a> または
+  <a href="signup.php">ユーザー登録</a> してください。
+<?php else: ?>
+  <form action="follow.php" method="post">
+    <?php require 'csrf_token.html'; ?>
+    <input type="hidden" name="user_name" value="<?= h($user['user_name']) ?>">
+    現在、<?= h($user['user_name']) ?> さんを
+<?php  if (!$now_following): ?>
+    フォローしていません。<input type="submit" value="フォローする" class="follow">
+    <input type="hidden" name="follow" value="1">
+<?php  else: ?>
+    フォローしています。<input type="submit" value="フォローをやめる" class="unfollow">
+    <input type="hidden" name="follow" value="0">
+<?php  endif; ?>
+    <?php $errors->echo(); ?>
+  </form>
+<?php endif; ?>
+</div>
+<br>
+<?php if ($followers): ?>
+<dl class="followings">
+<?php   foreach ($followers as $follower): ?>
+  <dt><a href="user.php?user_name=<?= h($follower['user_name']) ?>"><?= h($follower['user_name']) ?></a>
+  <dd>
+    <form action="follow.php" method="post">
+      <?php require 'csrf_token.html'; ?>
+      <input type="hidden" name="user_name" value="<?= h($follower['user_name']) ?>">
+<?php     if (empty($follower['now_following'])): ?>
+    フォローしていません。<input type="submit" value="フォローする" class="follow">
+        <input type="hidden" name="follow" value="1">
+<?php     else: ?>
+    フォローしています。<input type="submit" value="フォローをやめる" class="unfollow">
+        <input type="hidden" name="follow" value="0">
+<?php     endif; ?>
+    </form>
+    <div><?= nl2br(h($follower['description']), false) ?></div>
+<?php   endforeach; ?>
+<dl>
+<div class="prev-next">
+  <div class="prev">
+<?php   if (isset($page_prev)): ?>
+<?php     if ($page_prev === 1): ?>
+    <a href="?user_name=<?= rawurlencode($user['user_name']) ?>">前へ</a>
+<?php     else: ?>
+    <a href="?user_name=<?= rawurlencode($user['user_name']) ?>&amp;page=<?= rawurlencode($page_prev) ?>">前へ</a>
+<?php     endif; ?>
+<?php   endif; ?>
+  </div>
+  <div class="next">
+<?php   if (isset($page_next)): ?>
+    <a href="?user_name=<?= rawurlencode($user['user_name']) ?>&amp;page=<?= rawurlencode($page_next) ?>">次へ</a>
+<?php   endif; ?>
+  </div>
+</div>
+<?php endif; ?>

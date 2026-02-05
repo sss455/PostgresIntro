@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<title>かんたんSNS / ホーム</title>
+<?php $this->render('header.html', ['login' => $login]); ?>
+<h1>かんたんSNS</h1>
+<?php if (!$login->user()): ?>
+<p><a href="login.php">ログイン</a>または<a href="signup.php">ユーザー登録</a>してください。</p>
+<?php else: ?>
+<form action="insert_post.php" method="post">
+  <?php require 'csrf_token.html'; ?>
+  <div class="post">
+    <label for="post">いまどうしてる？</label>
+    <textarea name="post" id="post" cols="30" rows="2" required><?= h($post) ?></textarea>
+    <?php $errors->echo('post'); ?>
+    <?php $errors->echo(); ?>
+    <input type="submit" name="insert" value="投稿">
+  </div>
+</form>
+<?php endif; ?>
+<?php $this->render(
+  'posts.html',
+  [
+    'href_base' => '/',
+    'posts' => $posts,
+    'page_prev' => $page_prev,
+    'page_next' => $page_next,
+  ]
+);

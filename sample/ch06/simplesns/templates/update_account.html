@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<title>かんたんSNS / <?= h($account['user_name']) ?></title>
+<?php $this->render('header.html', ['login' => $login]); ?>
+<h1>アカウント情報の変更</h1>
+<form action="update_account.php" method="post">
+  <?php require 'csrf_token.html'; ?>
+  <dl>
+    <dt>ユーザー名
+    <dd>
+      <input type="text" name="user_name" required
+        value="<?= h($user_name) ?>">
+      <?php $errors->echo('user_name'); ?>
+    <dt>現在のパスワード
+    <dd>
+      <input type="password" name="current_user_pw" value="">
+      <?php $errors->echo('current_user_pw'); ?>
+    <dt>新しいパスワード
+    <dd>
+      <input type="password" name="user_pw" value="">
+      <?php $errors->echo('user_pw'); ?>
+    <dt>メールアドレス
+    <dd>
+      <input type="text" name="email" required
+          value="<?= h($email) ?>">
+          <?php $errors->echo('email'); ?>
+    <dt>自己紹介
+    <dd>
+      <textarea name="description" cols="30" rows="2"
+          ><?= h($description) ?></textarea>
+      <?php $errors->echo('description'); ?>
+  </dl>
+  <?php $errors->echo(); ?>
+  <input type="submit" value="変更する">
+</form>

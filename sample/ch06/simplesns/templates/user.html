@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<title>かんたんSNS / <?= h($user['user_name']) ?></title>
+<?php $this->render('header.html', ['login' => $login]); ?>
+<h1><?= h($user['user_name']) ?></h1>
+<p><?= nl2br(h($user['description']), false) ?></p>
+<?php if ($user['user_id'] === $login->user('user_id')): ?>
+<a href="update_account.php">アカウント情報の変更</a>
+<?php endif; ?>
+<div>
+  投稿数: <?= h(number_format($count)) ?>
+  <a href="following.php?user_name=<?= rawurlencode($user['user_name']) ?>"
+    >フォロー: <?= h(number_format($following_count)) ?></a>
+  <a href="followers.php?user_name=<?= rawurlencode($user['user_name']) ?>"
+    >フォロワー: <?= h(number_format($followers_count)) ?></a>
+</div>
+<div>
+<?php if (!$login->user()): ?>
+  <a href="login.php">ログイン</a> または
+  <a href="signup.php">ユーザー登録</a> してください。
+<?php else: ?>
+  <form action="follow.php" method="post">
+    <?php require 'csrf_token.html'; ?>
+    <input type="hidden" name="user_name" value="<?= h($user['user_name']) ?>">
+    現在、<?= h($user['user_name']) ?> さんを
+<?php  if (!$now_following): ?>
+    フォローしていません。<input type="submit" value="フォローする" class="follow">
+    <input type="hidden" name="follow" value="1">
+<?php  else: ?>
+    フォローしています。<input type="submit" value="フォローをやめる" class="unfollow">
+    <input type="hidden" name="follow" value="0">
+<?php  endif; ?>
+    <?php $errors->echo(); ?>
+  </form>
+<?php endif; ?>
+</div>
+<br>
+<?php $this->render(
+  'posts.html',
+  [
+    'href_base' => '/user.php?user_name=' . rawurlencode($user['user_name']),
+    'posts' => $posts,
+    'page_prev' => $page_prev,
+    'page_next' => $page_next,
+  ]
+);

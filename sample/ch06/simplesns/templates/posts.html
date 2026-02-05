@@ -1,0 +1,31 @@
+<?php if ($posts): ?>
+<dl class="posts">
+<?php   foreach ($posts as $post): ?>
+  <dt><a href="user.php?user_name=<?= rawurlencode($post['user_name']) ?>"><?= h($post['user_name']) ?></a>
+  <dd>
+    <a href="post.php?post_id=<?= h($post['post_id']) ?>"><?= nl2br(h($post['post']), false) ?></a>
+    <div class="created-at"><?= h((new DateTime($post['created_at']))->format('Y-m-d H:i')) ?></div>
+<?php   endforeach; ?>
+</dl>
+<div class="prev-next">
+  <div class="prev">
+<?php   if (isset($page_prev)): ?>
+<?php     if ($page_prev === 1): ?>
+    <a href="<?= h($href_base) ?>" class="prev">前へ</a>
+<?php     else: ?>
+    <a href="<?= h($href_base . (strpos($href_base, '?') === false ? '?' : '&')
+      . 'page=' . rawurlencode($page_prev)) ?>" class="prev">前へ</a>
+<?php /* strpos($href_base, '?') で ? の位置（存在の有無）を探すことは $href_base が ASCII あるいは UTF-8 の場合は有効です。
+$href_base が EUC-JP の場合、? など ASCII 文字を探す場合には問題はありませんが、探す文字がマルチバイトになった場合には意図した結果になりません。
+また Shift_JIS は探す文字が ASCII 文字だろうと問題が生じますので strpos などの文字列関数はそのまま使わないようにしてください。 */ ?>
+<?php     endif; ?>
+<?php   endif; ?>
+  </div>
+  <div class="next">
+<?php   if (isset($page_next)): ?>
+    <a href="<?= h($href_base . (strpos($href_base, '?') === false ? '?' : '&')
+      . 'page=' . rawurlencode($page_next)) ?>" class="next">次へ</a>
+<?php   endif; ?>
+  </div>
+</div>
+<?php endif; ?>

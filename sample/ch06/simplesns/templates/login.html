@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<title>かんたんSNS / ログイン</title>
+<?php $this->render('header.html', ['login' => $login]); ?>
+<h1>ログイン</h1>
+<form action="" method="post">
+  <?php require 'csrf_token.html'; ?>
+  <dl>
+    <dt>ユーザー名かメールアドレス
+    <dd>
+      <input type="text" name="user_name_or_email" required
+          value="<?= h($user_name_or_email) ?>">
+      <?php $errors->echo('user_name_or_email'); ?>
+    <dt>パスワード
+    <dd>
+      <input type="password" name="user_pw" required value="">
+      <?php $errors->echo('user_pw'); ?>
+  </dl>
+  <?php $errors->echo(); ?>
+  <input type="submit" value="ログイン">
+</form>
