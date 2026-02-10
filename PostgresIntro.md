@@ -823,9 +823,56 @@ $\quad$$\quad$` SELECT name FROM meibo WHERE birth = (SELECT max(birth) FROM mei
 #### 4.8 パラレルクエリ
 #### 4.9 その他のSQLコマンド
 
+
+
 ### Chapter 5 PHPでPostgreSQLを使う～PHPアプリケーションの作成（1）
 #### 5.1 開発環境のセットアップ
+##### 5.1.5 ビルトインウェブサーバーの起動
+```
+> cd C:\Users\010159_numoto\Prac\PostgresPrac\PostgresIntro\mytest\item\public_html
+> php -S localhost:8080
+[Tue Feb 10 09:10:20 2026] PHP 8.5.2 Development Server (http://localhost:8080) started
+[Tue Feb 10 09:10:30 2026] [::1]:55286 Accepted
+[Tue Feb 10 09:10:30 2026] [::1]:55286 [200]: GET /phpinfo.php
+[Tue Feb 10 09:10:30 2026] [::1]:55286 Closing
+[Tue Feb 10 09:10:30 2026] [::1]:60646 Accepted
+[Tue Feb 10 09:10:31 2026] [::1]:60646 [404]: GET /favicon.ico - No such file or directory
+[Tue Feb 10 09:10:31 2026] [::1]:60646 Closing
+```
+次のアドレスのアクセス
+`hhttp://localhost:8080/phpinfo.php`
+<br><br>
+
+
 #### 5.2 データベースプログラムを書いてみよう
+##### 5.2.1 データベースとテーブルの作成
+次のようなデータベースを作成する。（前章で作成済み）
+* データベース名： pgadmin
+* テーブル名　　： item
+* ユーザー名　　： postgres
+* パスワード　　： 設定したパスワード
+
+
+```sql
+-- テーブルの作成
+CREATE TABLE item (
+    id    integer PRIMARY KEY,
+    name  text    NOT NULL,
+    price integer,
+    CONSTRAINT price_check_constraint CHECK (price > 0)
+);
+```
+```sql
+-- データの登録
+INSERT INTO item VALUES(1, 'オレンジジュース', 120);
+INSERT INTO item VALUES(2, 'チョコ', 　　　　　 30);
+INSERT INTO item VALUES(3, 'カキ氷',          100);
+INSERT INTO item VALUES(4, 'レモンティー',    300);
+INSERT INTO item VALUES(5, 'チーズケーキ',    550);
+```
+
+
+<br>
 
 ### Chapter 6 PHPでPostgreSQLを使う～PHPアプリケーションの作成（2）
 #### 6.1 SNSアプリケーションを作ってみよう
